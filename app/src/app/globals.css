@@ -284,29 +284,11 @@ select {
   position: sticky;
   top: 72px;
   padding: 0;
-  overflow: hidden;
   scroll-margin-top: 72px;
 }
 
-.result-accent-bar {
-  height: 4px;
-  width: 100%;
-}
-
-.result-accent-bar.high {
-  background: var(--risk-high);
-}
-
-.result-accent-bar.med {
-  background: var(--risk-med);
-}
-
-.result-accent-bar.low {
-  background: var(--risk-low);
-}
-
 .result-body {
-  padding: 22px 24px 24px;
+  padding: 24px;
 }
 
 .section-heading {

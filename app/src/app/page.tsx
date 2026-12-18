@@ -836,7 +836,6 @@ export default function HomePage() {
             className="panel result-sticky"
             aria-live="polite"
           >
-            <div className={`result-accent-bar ${riskClass}`} />
             <div className="result-body">
               <div className="result-top-row">
                 <h2 className="section-heading">Hasil prediksi risiko</h2>
