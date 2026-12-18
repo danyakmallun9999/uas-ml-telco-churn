@@ -11,7 +11,6 @@ import {
 interface PresetItem {
   label: string;
   meta: string;
-  tone: "high" | "med" | "low";
   data: CustomerInput;
 }
 
@@ -19,7 +18,6 @@ const PRESETS: Record<string, PresetItem> = {
   highRisk: {
     label: "Pelanggan Baru Rawan Cabut",
     meta: "3 bln · Kontrak bulanan · Fiber · $94,50",
-    tone: "high",
     data: {
       gender: "Female",
       SeniorCitizen: "No",
@@ -45,7 +43,6 @@ const PRESETS: Record<string, PresetItem> = {
   mediumRisk: {
     label: "Kontrak Bulanan DSL",
     meta: "14 bln · Kontrak bulanan · DSL · $54,00",
-    tone: "med",
     data: {
       gender: "Male",
       SeniorCitizen: "No",
@@ -71,7 +68,6 @@ const PRESETS: Record<string, PresetItem> = {
   loyal: {
     label: "Pelanggan Setia 2 Tahun",
     meta: "54 bln · Kontrak 2 thn · Proteksi lengkap",
-    tone: "low",
     data: {
       gender: "Male",
       SeniorCitizen: "No",
@@ -110,27 +106,45 @@ const FEATURE_LABELS: Record<string, string> = {
 const EXPERIMENT_FIGURES = [
   {
     src: "/figures/eda_target_distribution.png",
-    caption: "Gambar 1. Distribusi Target Churn (7.043 pelanggan: 73,5% bertahan vs 26,5% cabut).",
+    width: 700,
+    height: 460,
+    caption:
+      "Gambar 1. Distribusi Target Churn (7.043 pelanggan: 73,5% bertahan vs 26,5% cabut).",
   },
   {
     src: "/figures/eda_churn_by_contract_internet.png",
-    caption: "Gambar 2. Tingkat Churn berdasarkan jenis kontrak dan layanan internet.",
+    width: 1420,
+    height: 520,
+    caption:
+      "Gambar 2. Tingkat Churn berdasarkan jenis kontrak dan layanan internet.",
   },
   {
     src: "/figures/eda_numeric_distributions.png",
-    caption: "Gambar 3. Sebaran fitur numerik (lama langganan, tagihan bulanan, total tagihan).",
+    width: 1660,
+    height: 484,
+    caption:
+      "Gambar 3. Sebaran fitur numerik (lama langganan, tagihan bulanan, total tagihan).",
   },
   {
     src: "/figures/model_comparison_cv.png",
-    caption: "Gambar 4. Perbandingan 4 model pada 5-Fold Stratified Cross-Validation.",
+    width: 1500,
+    height: 810,
+    caption:
+      "Gambar 4. Perbandingan 4 model pada 5-Fold Stratified Cross-Validation.",
   },
   {
     src: "/figures/test_roc_pr_curves.png",
-    caption: "Gambar 5. Kurva ROC dan Precision-Recall pada Test Set (1.409 pelanggan).",
+    width: 1800,
+    height: 750,
+    caption:
+      "Gambar 5. Kurva ROC dan Precision-Recall pada Test Set (1.409 pelanggan).",
   },
   {
     src: "/figures/best_model_confusion_and_importance.png",
-    caption: "Gambar 6. Confusion Matrix (threshold 0,33) dan Feature Importance Gradient Boosting.",
+    width: 1950,
+    height: 780,
+    caption:
+      "Gambar 6. Confusion Matrix (threshold 0,33) dan Feature Importance Gradient Boosting.",
   },
 ];
 
@@ -234,7 +248,7 @@ export default function HomePage() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     void runApiPrediction(form);
-    if (typeof window !== "undefined" && window.innerWidth <= 900) {
+    if (typeof window !== "undefined" && window.innerWidth <= 960) {
       scrollToResult();
     }
   }
@@ -256,12 +270,12 @@ export default function HomePage() {
           <div className="brand-wrap">
             <span className="brand-mark" aria-hidden="true">
               <svg
-                width="18"
-                height="18"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2.2"
+                strokeWidth="2.4"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               >
@@ -277,15 +291,14 @@ export default function HomePage() {
           </div>
 
           <nav className="header-nav" aria-label="Navigasi utama">
-            <a className="nav-link" href="#simulator">
+            <a className="nav-link nav-hide-mobile" href="#simulator">
               Simulator
             </a>
             <a className="nav-link" href="#evaluasi-model">
-              Evaluasi Model
+              Evaluasi
             </a>
-            <span className="model-pill" title="Performa ROC-AUC pada Test Set">
-              <span className="model-pill-dot" aria-hidden="true" />
-              AUC {MODEL_INFO.metrics.test_roc_auc.toFixed(3)}
+            <span className="model-metric-text">
+              ROC-AUC {MODEL_INFO.metrics.test_roc_auc.toFixed(3)}
             </span>
           </nav>
         </div>
@@ -293,34 +306,27 @@ export default function HomePage() {
 
       <main className="container">
         <section className="hero" id="simulator">
-          <div className="hero-eyebrow">
-            Gradient Boosting · 150 Pohon · Batas Alarm {thresholdPct}%
-          </div>
           <h1>Prediksi risiko pelanggan berhenti langganan</h1>
           <p className="hero-desc">
-            Atur profil pelanggan di bawah atau pilih skenario cepat. Skor risiko,
-            faktor pemicu, dan rekomendasi retensi langsung diperbarui secara
-            real-time.
+            Atur profil pelanggan atau pilih skenario cepat untuk menghitung
+            peluang churn dengan model {MODEL_INFO.name} ({MODEL_INFO.treeCount}{" "}
+            pohon, batas alarm {thresholdPct}%).
           </p>
 
           <div className="preset-section">
-            <span className="preset-label">Skenario coba cepat</span>
+            <span className="preset-label">Skenario cepat</span>
             <div className="preset-grid">
               {Object.entries(PRESETS).map(([key, item]) => (
                 <button
                   key={key}
                   type="button"
-                  className={`preset-card ${activePreset === key ? "active" : ""}`}
+                  className={`preset-card ${
+                    activePreset === key ? "active" : ""
+                  }`}
                   onClick={() => applyPreset(key)}
                   aria-pressed={activePreset === key}
                 >
-                  <div className="preset-card-head">
-                    <span className="preset-card-title">{item.label}</span>
-                    <span
-                      className={`preset-dot ${item.tone}`}
-                      aria-hidden="true"
-                    />
-                  </div>
+                  <span className="preset-card-title">{item.label}</span>
                   <span className="preset-card-meta">{item.meta}</span>
                 </button>
               ))}
@@ -328,19 +334,25 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="workbench" aria-label="Formulir dan hasil prediksi">
+        <section
+          className="workbench"
+          aria-label="Formulir dan hasil prediksi"
+        >
           <form className="panel" onSubmit={handleSubmit}>
-            {/* Bagian 1: Faktor paling dominan */}
             <div className="form-group-block">
               <h2 className="section-heading">1. Kontrak &amp; tagihan utama</h2>
               <p className="section-sub">
-                Tiga faktor paling berpengaruh terhadap keputusan berhenti langganan.
+                Tiga fitur paling menentukan dalam prediksi pelanggan cabut.
               </p>
 
               <div className="field-stack">
                 <div className="field">
                   <span className="field-title">Jenis kontrak</span>
-                  <div className="seg-group" role="group" aria-label="Jenis kontrak">
+                  <div
+                    className="seg-group"
+                    role="group"
+                    aria-label="Jenis kontrak"
+                  >
                     {(
                       [
                         ["Month-to-month", "Bulanan"],
@@ -351,7 +363,9 @@ export default function HomePage() {
                       <button
                         key={val}
                         type="button"
-                        className={`seg-btn ${form.Contract === val ? "active" : ""}`}
+                        className={`seg-btn ${
+                          form.Contract === val ? "active" : ""
+                        }`}
                         onClick={() => updateField("Contract", val)}
                         aria-pressed={form.Contract === val}
                       >
@@ -364,7 +378,7 @@ export default function HomePage() {
                 <div className="field">
                   <div className="field-label-row">
                     <label htmlFor="tenure">Lama langganan</label>
-                    <span className="value-chip">{form.tenure} bulan</span>
+                    <span className="value-readout">{form.tenure} bulan</span>
                   </div>
                   <div className="slider-row">
                     <input
@@ -375,7 +389,9 @@ export default function HomePage() {
                       step={1}
                       value={form.tenure}
                       aria-label="Geser lama langganan"
-                      onChange={(e) => updateField("tenure", Number(e.target.value))}
+                      onChange={(e) =>
+                        updateField("tenure", Number(e.target.value))
+                      }
                     />
                     <input
                       id="tenure"
@@ -384,7 +400,9 @@ export default function HomePage() {
                       min={0}
                       max={72}
                       value={form.tenure}
-                      onChange={(e) => updateField("tenure", Number(e.target.value))}
+                      onChange={(e) =>
+                        updateField("tenure", Number(e.target.value))
+                      }
                     />
                   </div>
                 </div>
@@ -392,7 +410,7 @@ export default function HomePage() {
                 <div className="field">
                   <div className="field-label-row">
                     <label htmlFor="monthly">Tagihan bulanan (USD)</label>
-                    <span className="value-chip">
+                    <span className="value-readout">
                       ${form.MonthlyCharges.toFixed(2)}/bln
                     </span>
                   </div>
@@ -427,7 +445,9 @@ export default function HomePage() {
                 <div className="field">
                   <div className="field-label-row">
                     <label htmlFor="total">Total tagihan akumulasi (USD)</label>
-                    <span className="field-hint">Otomatis dari lama × bulanan</span>
+                    <span className="field-hint">
+                      Otomatis dari lama × bulanan
+                    </span>
                   </div>
                   <input
                     id="total"
@@ -444,11 +464,13 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Bagian 2: Layanan Internet & Proteksi Inti */}
             <div className="form-group-block">
-              <h2 className="section-heading">2. Layanan internet &amp; proteksi</h2>
+              <h2 className="section-heading">
+                2. Layanan internet &amp; proteksi
+              </h2>
               <p className="section-sub">
-                Pengguna Fiber optic tanpa proteksi cenderung jauh lebih rawan churn.
+                Pengguna Fiber optic tanpa proteksi memiliki tingkat churn
+                tertinggi.
               </p>
 
               <div className="field-stack">
@@ -548,7 +570,9 @@ export default function HomePage() {
                   </div>
 
                   <div className="field">
-                    <span className="field-title">Tagihan digital (paperless)</span>
+                    <span className="field-title">
+                      Tagihan digital (paperless)
+                    </span>
                     <div className="seg-group seg-2">
                       {(["No", "Yes"] as const).map((val) => (
                         <button
@@ -568,7 +592,6 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Bagian 3: Accordion Fitur Tambahan */}
             <div className="form-group-block">
               <button
                 type="button"
@@ -578,7 +601,7 @@ export default function HomePage() {
               >
                 <span>3. Detail tambahan (profil &amp; add-on)</span>
                 <span className="accordion-meta">
-                  10 fitur · {showAdvanced ? "Tutup ▲" : "Buka ▼"}
+                  10 fitur · {showAdvanced ? "Tutup" : "Buka"}
                 </span>
               </button>
 
@@ -819,75 +842,81 @@ export default function HomePage() {
                 <h2 className="section-heading">Hasil prediksi risiko</h2>
                 <span className="sync-tag">
                   {loading
-                    ? "Sinkron API..."
+                    ? "Menghubungi API..."
                     : syncMode === "api"
                     ? "Terverifikasi API"
-                    : "Pratinjau langsung"}
+                    : "Hitung langsung"}
                 </span>
               </div>
 
               {error && <div className="error-box">{error}</div>}
 
-              <div className="risk-header">
-                <div className={`risk-percent ${riskClass}`}>
-                  {result.percent.toFixed(1)}%
-                </div>
-                <span className={`risk-badge risk-${riskClass}`}>
-                  Risiko {result.riskLevel}
-                </span>
-              </div>
-
-              <div className="meter-wrap">
-                <div className="meter-track">
-                  <div className="meter-clip">
-                    <div
-                      className={`meter-fill ${riskClass}`}
-                      style={{
-                        transform: `scaleX(${Math.min(
-                          1,
-                          Math.max(0.02, result.probability)
-                        )})`,
-                      }}
-                    />
-                  </div>
-                  <div
-                    className="meter-threshold-pin"
-                    style={{ left: `${thresholdPct}%` }}
-                    title={`Batas alarm model: ${thresholdPct}%`}
-                  />
-                </div>
-                <div className="meter-scale">
-                  <span>0% Aman</span>
-                  <span>
-                    Batas alarm <strong>{thresholdPct}%</strong>
-                  </span>
-                  <span>100% Cabut</span>
-                </div>
-              </div>
-
-              <div className={`decision-summary ${riskClass}`}>
-                <span className="decision-title">
-                  {result.prediction === 1
-                    ? "Keputusan: Berisiko cabut (perlu ditindaklanjuti)"
-                    : "Keputusan: Diprediksi bertahan"}
-                </span>
-                <span>{result.recommendation}</span>
-              </div>
-
-              <h3 className="section-heading">Faktor pemicu pelanggan ini</h3>
-              <ul className="factor-list">
-                {result.factors.map((f) => (
-                  <li key={f.label} className={`factor-item ${f.direction}`}>
-                    <div className="factor-head">
-                      <span className="factor-title">{f.label}</span>
-                      <span className={`factor-tag ${f.direction}`}>
-                        {f.direction === "risk" ? "Pemicu" : "Pelindung"}
-                      </span>
+              <div className="result-columns">
+                <div>
+                  <div className="risk-header">
+                    <div className={`risk-percent ${riskClass}`}>
+                      {result.percent.toFixed(1)}%
                     </div>
-                    <span className="factor-detail">{f.detail}</span>
-                  </li>
-                ))}
-              </ul>
+                    <span className={`risk-badge risk-${riskClass}`}>
+                      Risiko {result.riskLevel}
+                    </span>
+                  </div>
+
+                  <div className="meter-wrap">
+                    <div className="meter-track">
+                      <div className="meter-clip">
+                        <div
+                          className={`meter-fill ${riskClass}`}
+                          style={{
+                            transform: `scaleX(${Math.min(
+                              1,
+                              Math.max(0.02, result.probability)
+                            )})`,
+                          }}
+                        />
+                      </div>
+                      <div
+                        className="meter-threshold-pin"
+                        style={{ left: `${thresholdPct}%` }}
+                        title={`Batas alarm model: ${thresholdPct}%`}
+                      />
+                    </div>
+                    <div className="meter-scale">
+                      <span>0% Aman</span>
+                      <span>
+                        Batas alarm <strong>{thresholdPct}%</strong>
+                      </span>
+                      <span>100% Cabut</span>
+                    </div>
+                  </div>
+
+                  <div className="decision-block">
+                    <span className="decision-title">
+                      {result.prediction === 1
+                        ? "Keputusan: Berisiko cabut (perlu retensi)"
+                        : "Keputusan: Diprediksi bertahan"}
+                    </span>
+                    <span>{result.recommendation}</span>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="section-heading">Faktor utama pelanggan ini</h3>
+                  <ul className="factor-list">
+                    {result.factors.map((f) => (
+                      <li key={f.label} className={`factor-item ${f.direction}`}>
+                        <div className="factor-head">
+                          <span className="factor-title">{f.label}</span>
+                          <span className={`factor-tag ${f.direction}`}>
+                            {f.direction === "risk" ? "Pemicu" : "Pelindung"}
+                          </span>
+                        </div>
+                        <span className="factor-detail">{f.detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           </aside>
         </section>
@@ -895,74 +924,93 @@ export default function HomePage() {
         <section
           className="model-section"
           id="evaluasi-model"
-          aria-label="Transparansi model"
+          aria-label="Evaluasi model"
         >
+          <div className="model-header">
+            <h2 className="section-heading">Evaluasi nyata pada data uji</h2>
+            <p className="section-sub">
+              Model {MODEL_INFO.name} ({MODEL_INFO.treeCount} pohon) dilatih
+              pada 5.634 pelanggan dan diuji pada 1.409 pelanggan dataset IBM
+              Telco Customer Churn dengan threshold optimal{" "}
+              {MODEL_INFO.threshold.toFixed(2)}.
+            </p>
+          </div>
+
+          <div className="metrics-strip">
+            <div className="metric-cell">
+              <div className="metric-val">
+                {MODEL_INFO.metrics.test_roc_auc.toFixed(3)}
+              </div>
+              <div className="metric-label">ROC-AUC (Test Set)</div>
+            </div>
+            <div className="metric-cell">
+              <div className="metric-val">
+                {(MODEL_INFO.metrics.test_recall * 100).toFixed(1)}%
+              </div>
+              <div className="metric-label">Recall kelas cabut</div>
+            </div>
+            <div className="metric-cell">
+              <div className="metric-val">
+                {MODEL_INFO.metrics.test_f1.toFixed(3)}
+              </div>
+              <div className="metric-label">F1-Score (th 0,33)</div>
+            </div>
+            <div className="metric-cell">
+              <div className="metric-val">
+                {(MODEL_INFO.metrics.test_accuracy * 100).toFixed(1)}%
+              </div>
+              <div className="metric-label">Akurasi keseluruhan</div>
+            </div>
+          </div>
+
           <div className="model-grid">
             <div>
-              <h2 className="section-heading">Evaluasi nyata pada data uji</h2>
+              <h3 className="section-heading">
+                Confusion Matrix (1.409 data uji, threshold 0,33)
+              </h3>
               <p className="field-hint">
-                Model <strong>{MODEL_INFO.name}</strong> ({MODEL_INFO.treeCount}{" "}
-                pohon keputusan) dilatih pada 5.634 pelanggan dan diuji pada 1.409
-                pelanggan dataset IBM Telco Customer Churn dengan threshold optimal{" "}
-                {MODEL_INFO.threshold.toFixed(2)}.
+                Menangkap 270 dari 374 pelanggan yang benar-benar berhenti
+                langganan.
               </p>
-
-              <div className="metrics-grid">
-                <div className="metric-cell">
-                  <div className="metric-val">
-                    {MODEL_INFO.metrics.test_roc_auc.toFixed(3)}
-                  </div>
-                  <div className="metric-label">ROC-AUC (Test Set)</div>
-                </div>
-                <div className="metric-cell">
-                  <div className="metric-val">
-                    {(MODEL_INFO.metrics.test_recall * 100).toFixed(1)}%
-                  </div>
-                  <div className="metric-label">Recall kelas cabut</div>
-                </div>
-                <div className="metric-cell">
-                  <div className="metric-val">
-                    {MODEL_INFO.metrics.test_f1.toFixed(3)}
-                  </div>
-                  <div className="metric-label">F1-Score (th 0,33)</div>
-                </div>
-                <div className="metric-cell">
-                  <div className="metric-val">
-                    {(MODEL_INFO.metrics.test_accuracy * 100).toFixed(1)}%
-                  </div>
-                  <div className="metric-label">Akurasi keseluruhan</div>
-                </div>
-              </div>
-
-              <div className="cm-card">
-                <h3 className="cm-title">
-                  Ringkasan Confusion Matrix (1.409 data uji, threshold 0,33)
-                </h3>
-                <div className="cm-grid">
-                  <div className="cm-cell good">
-                    <div className="cm-num">270</div>
-                    <div className="cm-desc">True Positive (cabut terdeteksi)</div>
-                  </div>
-                  <div className="cm-cell warn">
-                    <div className="cm-num">104</div>
-                    <div className="cm-desc">False Negative (cabut lolos)</div>
-                  </div>
-                  <div className="cm-cell warn">
-                    <div className="cm-num">220</div>
-                    <div className="cm-desc">False Positive (alarm promo)</div>
-                  </div>
-                  <div className="cm-cell good">
-                    <div className="cm-num">815</div>
-                    <div className="cm-desc">True Negative (aman bertahan)</div>
-                  </div>
-                </div>
-              </div>
+              <table className="cm-table">
+                <thead>
+                  <tr>
+                    <th>Aktual \ Prediksi</th>
+                    <th>Prediksi Cabut</th>
+                    <th>Prediksi Bertahan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>Benar Cabut (374)</th>
+                    <td className="cm-good">
+                      <span className="cm-num">270</span>
+                      <span className="cm-desc">True Positive (terdeteksi)</span>
+                    </td>
+                    <td className="cm-warn">
+                      <span className="cm-num">104</span>
+                      <span className="cm-desc">False Negative (lolos)</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Benar Bertahan (1.035)</th>
+                    <td className="cm-warn">
+                      <span className="cm-num">220</span>
+                      <span className="cm-desc">False Positive (alarm promo)</span>
+                    </td>
+                    <td className="cm-good">
+                      <span className="cm-num">815</span>
+                      <span className="cm-desc">True Negative (aman)</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
             <div>
-              <h2 className="section-heading">
+              <h3 className="section-heading">
                 Fitur paling berpengaruh di model
-              </h2>
+              </h3>
               <p className="field-hint">
                 Bobot kepentingan fitur dari Gradient Boosting yang terlatih.
               </p>
@@ -974,7 +1022,9 @@ export default function HomePage() {
                   return (
                     <div key={item.feature} className="imp-row">
                       <div className="imp-head">
-                        <span>{FEATURE_LABELS[item.feature] ?? item.feature}</span>
+                        <span>
+                          {FEATURE_LABELS[item.feature] ?? item.feature}
+                        </span>
                         <span className="imp-pct">{pct.toFixed(1)}%</span>
                       </div>
                       <div className="imp-bar-track">
@@ -993,12 +1043,18 @@ export default function HomePage() {
           <details className="figures-details">
             <summary className="figures-summary">
               <span>Lihat 6 grafik hasil EDA &amp; evaluasi eksperimen</span>
-              <span className="field-hint">Klik untuk buka/tutup</span>
+              <span className="field-hint">Buka / tutup</span>
             </summary>
             <div className="figures-grid">
               {EXPERIMENT_FIGURES.map((fig) => (
                 <figure key={fig.src} className="figure-card">
-                  <img src={fig.src} alt={fig.caption} loading="lazy" />
+                  <img
+                    src={fig.src}
+                    width={fig.width}
+                    height={fig.height}
+                    alt={fig.caption}
+                    loading="lazy"
+                  />
                   <figcaption>{fig.caption}</figcaption>
                 </figure>
               ))}
@@ -1007,8 +1063,11 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Sticky mobile bottom bar so users always see live risk without scrolling */}
-      <div className="mobile-dock" role="region" aria-label="Ringkasan risiko cepat">
+      <div
+        className="mobile-dock"
+        role="region"
+        aria-label="Ringkasan risiko cepat"
+      >
         <div className="dock-info">
           <span className={`dock-percent ${riskClass}`}>
             {result.percent.toFixed(1)}%
@@ -1028,10 +1087,10 @@ export default function HomePage() {
 
       <footer className="site-footer">
         <div className="container">
-          Prototipe UAS Machine Learning — Prediksi Customer Churn Telekomunikasi
-          (IBM Telco Customer Churn, 7.043 data). Inferensi berjalan langsung dari
-          model Gradient Boosting yang diekspor tanpa mengubah bobot (paritas
-          numerik 0,00000000).
+          Prototipe UAS Machine Learning — Prediksi Customer Churn
+          Telekomunikasi (IBM Telco Customer Churn, 7.043 data). Inferensi
+          berjalan langsung dari model Gradient Boosting yang diekspor tanpa
+          mengubah bobot (paritas numerik 0,00000000).
         </div>
       </footer>
     </>
