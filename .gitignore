@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+models/*.joblib
+.DS_Store
+app/node_modules/
+app/.next/
+app/out/
+app/.env*.local

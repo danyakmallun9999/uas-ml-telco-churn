@@ -1,0 +1,208 @@
+{
+  "best_model_name": "Gradient Boosting",
+  "recommended_threshold": 0.33,
+  "oof_f1_at_threshold": 0.641808573106283,
+  "cv_results": [
+    {
+      "Model": "Gradient Boosting",
+      "CV ROC-AUC": 0.849693783949915,
+      "CV ROC-AUC Std": 0.012482070225101486,
+      "CV PR-AUC": 0.6701960135428354,
+      "CV F1": 0.5904461155419071,
+      "CV Recall": 0.5290969899665552,
+      "CV Precision": 0.6684951203179454,
+      "CV Accuracy": 0.8052921902408349
+    },
+    {
+      "Model": "Random Forest (Balanced)",
+      "CV ROC-AUC": 0.8465447106701738,
+      "CV ROC-AUC Std": 0.009079277645665386,
+      "CV PR-AUC": 0.6589995941006646,
+      "CV F1": 0.6330033273288626,
+      "CV Recall": 0.7759197324414716,
+      "CV Precision": 0.5348356575362858,
+      "CV Accuracy": 0.7612728742744299
+    },
+    {
+      "Model": "Logistic Regression (Baseline)",
+      "CV ROC-AUC": 0.846128002903009,
+      "CV ROC-AUC Std": 0.01251188902211612,
+      "CV PR-AUC": 0.6614360727851722,
+      "CV F1": 0.5929972462510402,
+      "CV Recall": 0.5431438127090301,
+      "CV Precision": 0.6547143355586705,
+      "CV Accuracy": 0.8026288374644011
+    },
+    {
+      "Model": "Logistic Regression (Balanced)",
+      "CV ROC-AUC": 0.8459519022873485,
+      "CV ROC-AUC Std": 0.012354036058046998,
+      "CV PR-AUC": 0.6599881113263204,
+      "CV F1": 0.6285819778903436,
+      "CV Recall": 0.8013377926421403,
+      "CV Precision": 0.5173602834518597,
+      "CV Accuracy": 0.7488478347551855
+    }
+  ],
+  "test_results_default_050": [
+    {
+      "Model": "Gradient Boosting",
+      "threshold": 0.5,
+      "roc_auc": 0.8460525975871244,
+      "pr_auc": 0.6583984680205519,
+      "f1": 0.5940298507462687,
+      "recall": 0.5320855614973262,
+      "precision": 0.6722972972972973,
+      "accuracy": 0.8069552874378992
+    },
+    {
+      "Model": "Random Forest (Balanced)",
+      "threshold": 0.5,
+      "roc_auc": 0.8428039990699837,
+      "pr_auc": 0.6539616947322011,
+      "f1": 0.6293103448275862,
+      "recall": 0.7807486631016043,
+      "precision": 0.5270758122743683,
+      "accuracy": 0.7558552164655784
+    },
+    {
+      "Model": "Logistic Regression (Baseline)",
+      "threshold": 0.5,
+      "roc_auc": 0.8418713994161565,
+      "pr_auc": 0.6338135969389643,
+      "f1": 0.6040462427745664,
+      "recall": 0.5588235294117647,
+      "precision": 0.6572327044025157,
+      "accuracy": 0.8055358410220014
+    },
+    {
+      "Model": "Logistic Regression (Balanced)",
+      "threshold": 0.5,
+      "roc_auc": 0.8414063912785139,
+      "pr_auc": 0.6324160254841014,
+      "f1": 0.6129707112970711,
+      "recall": 0.7834224598930482,
+      "precision": 0.5034364261168385,
+      "accuracy": 0.7374024130589071
+    }
+  ],
+  "best_model_test_default_050": {
+    "threshold": 0.5,
+    "roc_auc": 0.8460525975871244,
+    "pr_auc": 0.6583984680205519,
+    "f1": 0.5940298507462687,
+    "recall": 0.5320855614973262,
+    "precision": 0.6722972972972973,
+    "accuracy": 0.8069552874378992
+  },
+  "best_model_test_tuned": {
+    "threshold": 0.33,
+    "roc_auc": 0.8460525975871244,
+    "pr_auc": 0.6583984680205519,
+    "f1": 0.625,
+    "recall": 0.7219251336898396,
+    "precision": 0.5510204081632653,
+    "accuracy": 0.7700496806245565
+  },
+  "top_features": [
+    {
+      "feature": "Contract_Month-to-month",
+      "value": 0.35727926808396526,
+      "abs_value": 0.35727926808396526,
+      "kind": "importance"
+    },
+    {
+      "feature": "tenure",
+      "value": 0.14782603760834614,
+      "abs_value": 0.14782603760834614,
+      "kind": "importance"
+    },
+    {
+      "feature": "MonthlyCharges",
+      "value": 0.08634976445762728,
+      "abs_value": 0.08634976445762728,
+      "kind": "importance"
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "value": 0.08375779962942963,
+      "abs_value": 0.08375779962942963,
+      "kind": "importance"
+    },
+    {
+      "feature": "TotalCharges",
+      "value": 0.08017906114790747,
+      "abs_value": 0.08017906114790747,
+      "kind": "importance"
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "value": 0.07264676720174915,
+      "abs_value": 0.07264676720174915,
+      "kind": "importance"
+    },
+    {
+      "feature": "TechSupport_No",
+      "value": 0.04708251076059107,
+      "abs_value": 0.04708251076059107,
+      "kind": "importance"
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "value": 0.03861630835846933,
+      "abs_value": 0.03861630835846933,
+      "kind": "importance"
+    },
+    {
+      "feature": "MultipleLines_No",
+      "value": 0.011160929527183172,
+      "abs_value": 0.011160929527183172,
+      "kind": "importance"
+    },
+    {
+      "feature": "PaperlessBilling_No",
+      "value": 0.010900330740840557,
+      "abs_value": 0.010900330740840557,
+      "kind": "importance"
+    },
+    {
+      "feature": "PaperlessBilling_Yes",
+      "value": 0.010265847569020992,
+      "abs_value": 0.010265847569020992,
+      "kind": "importance"
+    },
+    {
+      "feature": "OnlineBackup_No",
+      "value": 0.008538642797721223,
+      "abs_value": 0.008538642797721223,
+      "kind": "importance"
+    }
+  ],
+  "feature_columns": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "model_path": "/home/danyakmallun/Documents/Machine Learning/models/best_churn_model.joblib",
+  "plots": [
+    "/home/danyakmallun/Documents/Machine Learning/reports/figures/model_comparison_cv.png",
+    "/home/danyakmallun/Documents/Machine Learning/reports/figures/test_roc_pr_curves.png",
+    "/home/danyakmallun/Documents/Machine Learning/reports/figures/best_model_confusion_and_importance.png"
+  ]
+}
